@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GEN BIRU MILLENNIAL LIBRARY</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ffd0f8, #ffffff, #a83d3d, #a4161a, #ff8a75);
+            background-size: 300% 300%;
+            animation: gradient 10s ease infinite;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        @keyframes gradient {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .container {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            width: 400px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        input,
+        select,
+        button {
+            width: 90%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-family: 'Poppins';
+        }
+
+        input,
+        select {
+            background: #fff;
+            color: #000;
+            outline: none;
+        }
+
+        button {
+            background: #ff7d7d;
+            color: #000;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #ff3f3f;
+            color: #fff;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .card {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+        }
+
+        .thankyou {
+            margin-top: 20px;
+            font-size: 14px;
+            line-height: 1.6;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>WELCOME TO THE <br>GEN BIRU MILLENNIAL LIBRARY</h1>
+
+        <!-- Scan Kartu Siswa -->
+        <div id="scanSiswa">
+
+            <input type="text" id="barcodeSiswa" placeholder="Arahkan scanner ke sini">
+            <input type="text" id="namaSiswa" placeholder="Nama Siswa">
+
+            <select id="kelasSiswa">
+                <option value="">Pilih Kelas</option>
+                <optgroup label="Kelas X">
+                    <option value="X-1">X-1</option>
+                    <option value="X-2">X-2</option>
+                    <option value="X-3">X-3</option>
+                    <option value="X-4">X-4</option>
+                    <option value="X-5">X-5</option>
+                    <option value="X-6">X-6</option>
+                    <option value="X-7">X-7</option>
+                    <option value="X-8">X-8</option>
+                    <option value="X-9">X-9</option>
+                    <option value="X-10">X-10</option>
+                </optgroup>
+
+                <optgroup label="Kelas XI MISOS">
+                    <option value="XI MISOS 1">XI MISOS 1</option>
+                    <option value="XI MISOS 2">XI MISOS 2</option>
+                    <option value="XI MISOS 3">XI MISOS 3</option>
+                    <option value="XI MISOS 4">XI MISOS 4</option>
+                </optgroup>
+
+                <optgroup label="Kelas XI MIGEO">
+                    <option value="XI MIGEO 1">XI MIGEO 1</option>
+                    <option value="XI MIGEO 2">XI MIGEO 2</option>
+                    <option value="XI MIGEO 3">XI MIGEO 3</option>
+                </optgroup>
+
+                <optgroup label="Kelas XI SOSHUM">
+                    <option value="XI SOSHUM 1">XI SOSHUM 1</option>
+                    <option value="XI SOSHUM 2">XI SOSHUM 2</option>
+                    <option value="XI SOSHUM 3">XI SOSHUM 3</option>
+                </optgroup>
+
+                <optgroup label="Kelas XII MISOS">
+                    <option value="XII MISOS 1">XII MISOS 1</option>
+                    <option value="XII MISOS 2">XII MISOS 2</option>
+                    <option value="XII MISOS 3">XII MISOS 3</option>
+                </optgroup>
+
+                <optgroup label="Kelas XII MIGEO">
+                    <option value="XII MIGEO 1">XII MIGEO 1</option>
+                    <option value="XII MIGEO 2">XII MIGEO 2</option>
+                    <option value="XII MIGEO 3">XII MIGEO 3</option>
+                </optgroup>
+
+                <optgroup label="Kelas XII SOSHUM">
+                    <option value="XII SOSHUM 1">XII SOSHUM 1</option>
+                    <option value="XII SOSHUM 2">XII SOSHUM 2</option>
+                    <option value="XII SOSHUM 3">XII SOSHUM 3</option>
+                    <option value="XII SOSHUM 4">XII SOSHUM 4</option>
+                </optgroup>
+            </select>
+
+            <button onclick="lanjutScanBuku()">Lanjut Scan Buku</button>
+        </div>
+
+        <!-- Scan Buku -->
+        <div id="scanBuku" class="hidden">
+            <h2>Silakan Scan Buku</h2>
+            <input type="text" id="barcodeBuku" placeholder="Arahkan scanner ke sini">
+        </div>
+
+        <!-- Hasil -->
+        <div id="hasil" class="hidden">
+            <h2>Data Tersimpan ✅</h2>
+            <div class="card" id="detail"></div>
+            <div class="thankyou">
+                Terima kasih telah meminjam buku di <b>Perpustakaan SMA Telkom Bandung</b>.<br>
+                Jangan lupa kembalikan tepat waktu ya! 📚
+            </div>
+            <button onclick="resetForm()">Pinjam Lagi</button>
+        </div>
+    </div>
+
+    <script>
+        let namaSiswa = "";
+        let kelasSiswa = "";
+        let judulBuku = "";
+
+        const dbBuku = {
+            "FIS-001": "Fisika Kelas XI",
+            "BIO-002": "Biologi Dasar",
+            "MAT-003": "Matematika Lanjut",
+        };
+
+        // Scan kartu siswa (jika ada)
+        document.getElementById("barcodeSiswa").addEventListener("keypress", function (e) {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                const data = this.value.trim();
+                if (data.includes("|")) {
+                    const [nama, kelas] = data.split("|");
+                    document.getElementById("namaSiswa").value = nama || "";
+                    document.getElementById("kelasSiswa").value = kelas || "";
+                } else {
+                    document.getElementById("namaSiswa").value = data;
+                }
+            }
+        });
+
+        // Lanjut ke scan buku
+        function lanjutScanBuku() {
+            namaSiswa = document.getElementById("namaSiswa").value.trim();
+            kelasSiswa = document.getElementById("kelasSiswa").value.trim();
+            if (namaSiswa === "" || kelasSiswa === "") {
+                alert("Nama dan kelas harus diisi terlebih dahulu!");
+                return;
+            }
+            document.getElementById("scanSiswa").classList.add("hidden");
+            document.getElementById("scanBuku").classList.remove("hidden");
+            document.getElementById("barcodeBuku").focus();
+        }
+
+        // Scan buku
+        document.getElementById("barcodeBuku").addEventListener("keypress", function (e) {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                const kodeBuku = this.value.trim().toUpperCase();
+                judulBuku = dbBuku[kodeBuku] || kodeBuku;
+                const waktu = new Date().toLocaleString("id-ID");
+
+                document.getElementById("scanBuku").classList.add("hidden");
+                document.getElementById("hasil").classList.remove("hidden");
+                document.getElementById("detail").innerHTML = `
+          <p><b>Nama:</b> ${namaSiswa}</p>
+          <p><b>Kelas:</b> ${kelasSiswa}</p>
+          <p><b>Buku:</b> ${judulBuku}</p>
+          <p><b>Waktu Pinjam:</b> ${waktu}</p>
+        `;
+
+                // kirim ke Google Sheets
+                fetch("https://script.google.com/macros/s/AKfycbzKpPWG9tul048qgVUcp5Kgxxv_Sz461bdzfmu-HXmoUeLwnGvaglSiXpTkTNql36FRfw/exec", {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        nama: namaSiswa,
+                        kelas: kelasSiswa,
+                        buku: judulBuku,
+                        waktu: waktu
+                    })
+                });
+            }
+        });
+
+        // Reset
+        function resetForm() {
+            document.getElementById("barcodeSiswa").value = "";
+            document.getElementById("namaSiswa").value = "";
+            document.getElementById("kelasSiswa").value = "";
+            document.getElementById("barcodeBuku").value = "";
+            document.getElementById("hasil").classList.add("hidden");
+            document.getElementById("scanSiswa").classList.remove("hidden");
+            document.getElementById("barcodeSiswa").focus();
+        }
+    </script>
+</body>
+
+</html>
